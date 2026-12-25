@@ -1,0 +1,190 @@
+{
+  "lanes": {
+    "count": 3,
+    "width": 2.35,
+    "switchSpeed": 13.5,
+    "bankAngleRad": 0.16
+  },
+  "physics": {
+    "baseSpeed": 16.5,
+    "maxSpeed": 34.0,
+    "accelerationPerSecond": 0.32,
+    "boostSpeedMultiplier": 1.48,
+    "boostDuration": 4.0,
+    "gravity": 46.0,
+    "jumpVelocity": 15.8,
+    "fastFallVelocity": 26.0,
+    "slideDuration": 0.72,
+    "coyoteTime": 0.08,
+    "inputBufferWindow": 0.16,
+    "maxDt": 0.05,
+    "hitstopCrash": 0.09,
+    "hitstopBash": 0.045,
+    "ragdollDuration": 1.35
+  },
+  "player": {
+    "width": 1.15,
+    "standHeight": 2.05,
+    "slideHeight": 0.92,
+    "length": 1.9,
+    "hitboxShrink": 0.82
+  },
+  "obstacles": {
+    "hitboxShrink": 0.82,
+    "spawnStartZ": -96,
+    "despawnZ": 18,
+    "minRowGap": 14.5,
+    "maxRowGap": 23.0,
+    "speedGapFactor": 0.32,
+    "doubleBlockChanceBase": 0.24,
+    "doubleBlockChanceMax": 0.56,
+    "doubleBlockRampDistance": 900,
+    "types": {
+      "gerobak_bakso": {
+        "width": 1.72,
+        "height": 2.35,
+        "length": 2.95,
+        "action": "dodge",
+        "weight": 1.25
+      },
+      "kardus": {
+        "width": 1.55,
+        "height": 1.12,
+        "length": 1.35,
+        "action": "jump",
+        "weight": 1.0
+      },
+      "pot_tanaman": {
+        "width": 1.22,
+        "height": 1.22,
+        "length": 1.22,
+        "action": "jump",
+        "weight": 0.95
+      },
+      "polisi_tidur": {
+        "width": 2.22,
+        "height": 0.72,
+        "length": 1.25,
+        "action": "jump",
+        "weight": 0.85
+      },
+      "tali_jemuran": {
+        "width": 2.15,
+        "height": 1.32,
+        "bottomY": 1.18,
+        "length": 0.55,
+        "action": "duck",
+        "weight": 1.05
+      }
+    }
+  },
+  "pickups": {
+    "collectRadiusX": 0.95,
+    "collectRadiusY": 1.2,
+    "collectRadiusZ": 1.15,
+    "pentolScore": 25,
+    "tulangScore": 45,
+    "cabeRawitScore": 100,
+    "comboDecaySeconds": 3.4,
+    "maxCombo": 12,
+    "distanceScorePerMeter": 1.0,
+    "cabeRawitCooldownSeconds": 11.5,
+    "cabeRawitChance": 0.34,
+    "arcHeight": 1.65,
+    "groundPickupY": 0.95
+  },
+  "world": {
+    "segmentLength": 24,
+    "segmentCount": 8,
+    "roadWidth": 8.4,
+    "sidewalkWidth": 1.5,
+    "fogNear": 30,
+    "fogFar": 128,
+    "dustCount": 140
+  },
+  "camera": {
+    "fovBase": 64,
+    "fovBoost": 79,
+    "offsetX": 0,
+    "offsetY": 3.18,
+    "offsetZ": 6.25,
+    "lookAtY": 1.48,
+    "lookAtZ": -9.5,
+    "followLerp": 10.5,
+    "rollAmount": 0.048,
+    "bobAmplitude": 0.075,
+    "bobFrequency": 11.5,
+    "shakeDecay": 4.8
+  },
+  "assets": {
+    "dog": {
+      "url": "./assets/models/dog.glb",
+      "required": true,
+      "label": "Anjing Kampung Raksasa",
+      "targetHeight": 1.48,
+      "targetLength": 2.45,
+      "scaleMode": "height",
+      "facingYawDeg": 0,
+      "riderAnchorBones": ["saddle", "back", "spine2", "spine_02", "spine1", "spine_01", "spine", "torso", "chest"],
+      "riderFallbackOffset": [0, 1.08, -0.05],
+      "animations": {
+        "idle": ["idle", "breathe", "stand", "wait"],
+        "run": ["run", "gallop", "sprint", "trot", "walk"],
+        "jump": ["jump", "leap", "hop", "air"],
+        "hit": ["hit", "hurt", "death", "die", "fall", "crash", "stun"]
+      }
+    },
+    "rider": {
+      "url": "./assets/models/rider.glb",
+      "required": true,
+      "label": "Pemuda Komplek Helm Kuning",
+      "targetHeight": 1.55,
+      "targetLength": 0.85,
+      "scaleMode": "height",
+      "facingYawDeg": 0,
+      "mountOffset": [0, -0.18, 0.08],
+      "animations": {
+        "idle": ["idle", "sit", "mount", "stand", "breathe"],
+        "run": ["ride", "run", "gallop", "sit", "idle"],
+        "jump": ["jump", "cheer", "air", "hop"],
+        "hit": ["hit", "fall", "crash", "death", "ragdoll", "hurt"],
+        "duck": ["duck", "crouch", "slide", "lean"]
+      }
+    },
+    "gerobak": {
+      "url": "./assets/models/gerobak.glb",
+      "required": false,
+      "label": "Gerobak Bakso (Opsional)",
+      "targetHeight": 2.35,
+      "targetLength": 2.95,
+      "scaleMode": "height",
+      "facingYawDeg": 0,
+      "animations": {
+        "idle": ["idle"],
+        "run": ["roll", "idle"],
+        "jump": [],
+        "hit": ["hit", "crash"]
+      }
+    }
+  },
+  "audio": {
+    "masterVolume": 0.72,
+    "bgmVolume": 0.24,
+    "sfxVolume": 0.78,
+    "files": {
+      "bgm": "./assets/audio/bgm.mp3",
+      "jump": "./assets/audio/jump.mp3",
+      "slide": "./assets/audio/slide.mp3",
+      "lane": "./assets/audio/lane.mp3",
+      "pickup": "./assets/audio/pickup.mp3",
+      "boost": "./assets/audio/boost.mp3",
+      "bash": "./assets/audio/bash.mp3",
+      "hit": "./assets/audio/hit.mp3",
+      "gameover": "./assets/audio/gameover.mp3"
+    }
+  },
+  "storageKeys": {
+    "highScore": "kebut_gang_high_score_v1",
+    "muted": "kebut_gang_muted_v1"
+  }
+}
